@@ -1,4 +1,6 @@
 // FINAL SUBMISSION – PART 1 (DO NOT MERGE PR)
+// Part 2: Filters & Sorting added
+
 
 const recipes = [
   {
@@ -69,6 +71,9 @@ const recipes = [
 
 // DOM Selection
 const recipeContainer = document.querySelector("#recipe-container");
+const filterButtons = document.querySelectorAll("[data-filter]");
+const sortButtons = document.querySelectorAll("[data-sort]");
+
 
 // Create recipe card
 const createRecipeCard = (recipe) => {
