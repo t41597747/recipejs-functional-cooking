@@ -6,6 +6,36 @@
     <title>RecipeJS - Your Functional Cooking Companion</title>
 </head>
 <body>
-    
+    <div class="card-actions">
+  <button
+    class="toggle-btn"
+    data-toggle="steps"
+    data-recipe-id="${recipe.id}"
+  >
+    Show Steps
+  </button>
+
+  <button
+    class="toggle-btn"
+    data-toggle="ingredients"
+    data-recipe-id="${recipe.id}"
+  >
+    Show Ingredients
+  </button>
+</div>
+
+<div class="steps-container" data-recipe-id="${recipe.id}">
+  ${createStepsHTML(recipe.steps)}
+</div>
+
+<div
+  class="ingredients-container"
+  data-recipe-id="${recipe.id}"
+>
+  <ul>
+    ${recipe.ingredients.map(item => `<li>${item}</li>`).join("")}
+  </ul>
+</div>
+
 </body>
 </html>
