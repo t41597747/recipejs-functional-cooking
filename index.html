@@ -1,41 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RecipeJS - Your Functional Cooking Companion</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecipeJS</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="card-actions">
-  <button
-    class="toggle-btn"
-    data-toggle="steps"
-    data-recipe-id="${recipe.id}"
-  >
-    Show Steps
-  </button>
 
-  <button
-    class="toggle-btn"
-    data-toggle="ingredients"
-    data-recipe-id="${recipe.id}"
-  >
-    Show Ingredients
-  </button>
-</div>
+  <header class="header">
+    <h1>🍳 RecipeJS</h1>
 
-<div class="steps-container" data-recipe-id="${recipe.id}">
-  ${createStepsHTML(recipe.steps)}
-</div>
+    <div class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search recipes..."
+      />
+      <button id="clear-search">✖</button>
+    </div>
+  </header>
 
-<div
-  class="ingredients-container"
-  data-recipe-id="${recipe.id}"
->
-  <ul>
-    ${recipe.ingredients.map(item => `<li>${item}</li>`).join("")}
-  </ul>
-</div>
+  <main class="main">
+    <div class="controls">
+      <button id="favorites-filter">❤️ Favorites</button>
+    </div>
 
+    <p id="recipe-counter"></p>
+
+    <div id="recipe-container"></div>
+  </main>
+
+  <!-- IMPORTANT: JS must be at the bottom -->
+  <script src="app.js"></script>
 </body>
 </html>
